@@ -14,9 +14,9 @@ import argparse
 from typing import List, Dict, Tuple, Set
 
 def get_crc_table(exe_path: str) -> Tuple[int, ...]:
-    """Extracts the exact REDengine 4 64-bit CRC table from Cyberpunk2077.exe."""
+    """Extracts the exact REDengine 4 64-bit CRC table from Cyberpunk2077.exe (2.51)."""
     with open(exe_path, 'rb') as f:
-        f.seek(0x36f6b40)
+        f.seek(0x43fe930)
         return struct.unpack('<256Q', f.read(2048))
 
 def compute_crc(data: bytes, table: Tuple[int, ...]) -> int:
